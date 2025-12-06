@@ -1,4 +1,4 @@
-// F:\My_Projects\home-interior-ai\components\ImageUpload.tsx
+
 import React, { useState, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDropzone } from 'react-dropzone'
