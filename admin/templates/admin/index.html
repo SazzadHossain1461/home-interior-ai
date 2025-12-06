@@ -1,0 +1,148 @@
+{% extends 'admin/master.html' %}
+
+{% block body %}
+<div class="container-fluid">
+    <!-- Dashboard Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4" style="color: var(--bangla-dark-brown);">
+                স্বাগতম, বাংলাদেশী আবাসন AI ড্যাশবোর্ড
+            </h1>
+            <p class="lead" style="color: var(--bangla-medium-brown);">
+                আধুনিক প্রযুক্তিতে ঐতিহ্যবাহী আবাসনের ব্যবস্থাপনা
+            </p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-0 shadow" style="background: linear-gradient(135deg, #FDF8F0 0%, #F5E6D3 100%);">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-home fa-3x" style="color: var(--bangla-terracotta);"></i>
+                    </div>
+                    <h3 class="card-title" style="color: var(--bangla-dark-brown);">{{ total_designs }}</h3>
+                    <p class="card-text" style="color: var(--bangla-medium-brown);">মোট ডিজাইন</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-0 shadow" style="background: linear-gradient(135deg, #F5E6D3 0%, #D4A574 100%);">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-clock fa-3x" style="color: var(--bangla-dark-brown);"></i>
+                    </div>
+                    <h3 class="card-title" style="color: var(--bangla-dark-brown);">{{ pending_designs }}</h3>
+                    <p class="card-text" style="color: var(--bangla-medium-brown);">মুলতবি ডিজাইন</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-0 shadow" style="background: linear-gradient(135deg, #D4A574 0%, #A67C52 100%);">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-check-circle fa-3x" style="color: white;"></i>
+                    </div>
+                    <h3 class="card-title text-white">{{ completed_designs }}</h3>
+                    <p class="card-text text-white">সম্পন্ন ডিজাইন</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card border-0 shadow" style="background: linear-gradient(135deg, #A67C52 0%, #8B4513 100%);">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-users fa-3x" style="color: white;"></i>
+                    </div>
+                    <h3 class="card-title text-white">{{ recent_designs|length }}</h3>
+                    <p class="card-text text-white">সাম্প্রতিক কার্যকলাপ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Designs Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow">
+                <div class="card-header" style="background: var(--bangla-dark-brown); color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list mr-2"></i>
+                        সাম্প্রতিক ডিজাইন অনুরোধ
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead style="background: var(--bangla-light-brown);">
+                                <tr>
+                                    <th style="color: var(--bangla-dark-brown);">ID</th>
+                                    <th style="color: var(--bangla-dark-brown);">ইউজার আইডি</th>
+                                    <th style="color: var(--bangla-dark-brown);">ঘরের ধরন</th>
+                                    <th style="color: var(--bangla-dark-brown);">স্টাইল পছন্দ</th>
+                                    <th style="color: var(--bangla-dark-brown);">স্ট্যাটাস</th>
+                                    <th style="color: var(--bangla-dark-brown);">তারিখ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for design in recent_designs %}
+                                <tr>
+                                    <td>{{ design.id }}</td>
+                                    <td>{{ design.user_id }}</td>
+                                    <td>{{ design.room_type }}</td>
+                                    <td>{{ design.style_preference }}</td>
+                                    <td>
+                                        {% if design.status == 'completed' %}
+                                            <span class="badge bg-success">সম্পন্ন</span>
+                                        {% elif design.status == 'pending' %}
+                                            <span class="badge bg-warning">মুলতবি</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">{{ design.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ design.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+:root {
+    --bangla-white: #FDF8F0;
+    --bangla-cream: #F5E6D3;
+    --bangla-light-brown: #D4A574;
+    --bangla-medium-brown: #A67C52;
+    --bangla-dark-brown: #8B4513;
+    --bangla-terracotta: #CC6A3D;
+    --bangla-gold: #FFD700;
+}
+
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.2) !important;
+}
+
+.badge {
+    font-size: 0.8em;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(212, 165, 116, 0.2);
+}
+</style>
+{% endblock %}

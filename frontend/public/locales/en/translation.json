@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "title": "Modern Living with Bangladeshi Heritage",
+    "subtitle": "Transform your space with AI-powered technology",
+    "description": "Upload your room photo and get AI-generated interior design suggestions with traditional Bangladeshi themes."
+  },
+  "navigation": {
+    "home": "Home",
+    "designs": "My Designs",
+    "about": "About Us",
+    "contact": "Contact",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "features": {
+    "title": "Our Features",
+    "ai_design": "AI Design",
+    "ai_design_desc": "Create your room design with advanced artificial intelligence",
+    "3d_preview": "3D Preview",
+    "3d_preview_desc": "View realistic 3D preview of your design",
+    "traditional_theme": "Traditional Theme",
+    "traditional_theme_desc": "Collection of traditional Bangladeshi colors and patterns",
+    "instant_results": "Instant Results",
+    "instant_results_desc": "Get your new room design in seconds"
+  },
+  "upload": {
+    "title": "Upload Room Photo",
+    "drag_drop": "Drag image here or click to upload",
+    "supported_formats": "JPEG, PNG, WebP supported",
+    "max_size": "Maximum 10 MB"
+  },
+  "design_controls": {
+    "title": "Design Controls",
+    "room_type": "Room Type",
+    "style": "Style",
+    "traditional": "Traditional",
+    "modern": "Modern",
+    "fusion": "Fusion",
+    "minimalist": "Minimalist"
+  },
+  "buttons": {
+    "upload": "Upload",
+    "generate": "Generate Design",
+    "download": "Download",
+    "save": "Save",
+    "share": "Share"
+  },
+  "loading": {
+    "generating": "AI Design is being generated...",
+    "please_wait": "Please wait"
+  }
+}

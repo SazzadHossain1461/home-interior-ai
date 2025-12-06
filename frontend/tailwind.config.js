@@ -1,44 +1,67 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./src/**/*.{js,ts,jsx,tsx}"
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        brand: {
-          white: "#fdfbf7",
-          light: "#fbfaf5",
-          cream: "#f8f6f0",
-          beige: "#f5f1eb",
-          brown: {
-            50: "#f5f4f2",
-            100: "#e7e4e0",
-            200: "#d3cec7",
-            300: "#b9ada5",
-            400: "#9f8c82",
-            500: "#846b60",
-            600: "#69544d",
-            700: "#503f3a",
-            800: "#372a27",
-            900: "#1e1514",
-          },
-          accent: {
-            warm: "#c97d5f",
-            gold: "#d4af6b",
-          },
+        primary: {
+          50: '#fffbf0',
+          100: '#fff8e6',
+          200: '#ffecc2',
+          300: '#ffe5a3',
+          400: '#ffd966',
+          500: '#f59e0b',
+          600: '#d97706',
+          700: '#b45309',
+          800: '#92400e',
+          900: '#78350f',
+        },
+        secondary: {
+          50: '#fff5f7',
+          100: '#ffebef',
+          200: '#ffd0dd',
+          300: '#ffb5cc',
+          400: '#ff7aa1',
+          500: '#f43f5e',
+          600: '#e11d48',
+          700: '#be185d',
+          800: '#9d174d',
+          900: '#831843',
+        },
+        bangla: {
+          brown: '#8b4513',
+          gold: '#ffd700',
+          terracotta: '#cc4e34',
+          cream: '#fffdd0',
+          maroon: '#800000',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Merriweather', 'serif'],
+        inter: ['Inter', 'sans-serif'],
+        bengali: ['"Noto Sans Bengali"', 'sans-serif'],
       },
       boxShadow: {
-        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-        'warm': '0 4px 20px rgba(55, 42, 39, 0.1)',
+        soft: '0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06)',
+        medium: '0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06)',
+        large: '0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05)',
+      },
+      animation: {
+        fadeIn: 'fadeIn 0.3s ease-in',
+        slideUp: 'slideUp 0.3s ease-out',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(10px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
       },
     },
   },
